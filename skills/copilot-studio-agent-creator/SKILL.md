@@ -148,7 +148,8 @@ Tell them to do it in this order, and say why the order matters:
 > **Save `publish-copy.md` before step 1.** Step 1 deletes me.
 >
 > 1. **Build** > **Skills**: delete all six `copilot-*` skills. Do this first -
->    an agent holds 8, and mine are using six of the slots.
+>    plan on an agent holding 8 skills (unconfirmed on this harness),
+>    and mine are using six of them.
 > 2. **Build** > **Skills**: upload `<each skill from stage 4>`.
 > 3. **Build** > **Tools**: add `<each tool from tool-plan.md>`.
 > 4. **Build** > **Instructions**: paste `instructions.md` in full, **Save**.

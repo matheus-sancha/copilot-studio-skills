@@ -20,7 +20,8 @@ Read the agent brief - earlier in this conversation, or a re-supplied `agent-bri
 >   B. Update a prior-year memo against new figures
 >   C. Produce the committee pack (pptx)
 >
-> Which shall I build? An agent holds at most 8 skills; you are using 0.
+> Which shall I build? Plan on an agent holding at most 8 skills (Microsoft's figure for
+> Agent Builder, unconfirmed here); you are using 0.
 
 **No brief?** Ask what capability they want to package, then continue. Do not run a full agent interview - that is `copilot-agent-review`.
 

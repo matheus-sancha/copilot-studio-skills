@@ -31,7 +31,7 @@ All releases: [Releases](https://github.com/matheus-sancha/copilot-studio-skills
 
 Five of them are a single `.md`. `copilot-skill-creator` is a `.zip`, because it carries reference files and scripts and only the `.zip` format brings those along. Copilot Studio accepts both.
 
-An agent holds **8 skills** in total, and these six take six of them. Leave all six loaded for the whole build — nothing else is installed until the end, so the slots are never contested. The last stage deletes them and installs what you built.
+Plan as if an agent holds **8 skills** in total, so these six take six of them. That figure is Microsoft's for Agent Builder and has not been checked on this harness (see [Status](#status)), but the route is safe either way: leave all six loaded for the whole build, nothing else is installed until the end, and the last stage deletes them before it installs what you built.
 
 **A skill you upload does not reach a conversation that is already running.** Start a new chat after installing these six, and after installing anything else later. This is the single most useful thing to know about the product: a skill that is installed but not yet active looks exactly like one that failed to install.
 
