@@ -31,7 +31,7 @@ All releases: [Releases](https://github.com/matheus-sancha/copilot-studio-skills
 
 Five of them are a single `.md`. `copilot-skill-creator` is a `.zip`, because it carries reference files and scripts and only the `.zip` format brings those along. Copilot Studio accepts both.
 
-Plan as if an agent holds **8 skills** in total, so these six take six of them. That figure is Microsoft's for Agent Builder and has not been checked on this harness (see [Status](#status)), but the route is safe either way: leave all six loaded for the whole build, nothing else is installed until the end, and the last stage deletes them before it installs what you built.
+These six take six of an agent's skill slots, and an agent on this harness holds more than eight (see [Status](#status)). Leave all six loaded for the whole build. Nothing else is installed until the end, and the last stage deletes them before it installs what you built, because they are build tools, not part of the agent you ship.
 
 **A skill you upload does not reach a conversation that is already running.** Start a new chat after installing these six, and after installing anything else later. This is the single most useful thing to know about the product: a skill that is installed but not yet active looks exactly like one that failed to install.
 
@@ -132,12 +132,13 @@ Checked on 2026-09-20, on a live agent built with the GitHub Copilot harness. Ea
 | An installed skill does not reach a conversation already running | a skill that looked inert became active in a new chat, unchanged |
 | A packaged skill's instructions survive upload | the skill downloaded back byte-identical to the uploaded `.zip` |
 | Saved Instructions *do* reach a conversation already running | a fingerprint token added mid-conversation appeared in the very next reply |
+| An agent holds more than eight skills (checked 2026-10) | nine or more uploaded with no refusal, all listed in the components panel, and one past the eighth activated in a new chat |
 
 **Not checked, and stated here rather than implied:**
 
 - **That each of the six activates on a plain-language request.** Several were, not all six individually. A skill activates on its `description`, so this is the claim most worth testing in your own tenant.
 - **Whether an added tool reaches a conversation already running.** Instructions were tested and do; skills were tested and do not. Tools were not. The route defers them regardless, so nothing here depends on it.
-- **The 8-skill ceiling.** Microsoft publishes that figure for Agent Builder, a different surface. No Copilot Studio page states a limit for this harness, and it has not been tested here.
+- **The real skill ceiling.** Microsoft's figure of 8 is for Agent Builder, and this harness went past it. How far past was not tested. The quotas page's "100 per agent" is about a different feature (see [the skill contract](docs/research/copilot-studio-skill-contract.md)).
 
 Microsoft's documentation is wrong in one place that matters: downloading a packaged skill returns the original `.zip`, not the Markdown file [the docs describe](https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/skills-manage). Better than documented — the round-trip keeps bundled files — but do not build on the documented behaviour.
 

@@ -20,8 +20,8 @@ Read the agent brief - earlier in this conversation, or a re-supplied `agent-bri
 >   B. Update a prior-year memo against new figures
 >   C. Produce the committee pack (pptx)
 >
-> Which shall I build? Plan on an agent holding at most 8 skills (Microsoft's figure for
-> Agent Builder, unconfirmed here); you are using 0.
+> Which shall I build? Every skill's description is weighed on every turn, so build
+> the ones the agent will actually use.
 
 **No brief?** Ask what capability they want to package, then continue. Do not run a full agent interview - that is `copilot-agent-review`.
 
@@ -241,7 +241,7 @@ The second case is the one people misread. A skill that is installed but not act
 
 Then say what is left:
 
-> That is 1 of your 8 skill slots. Run me again to build the next one, or run
+> That is one skill built. Run me again to build the next one, or run
 > `copilot-evaluation-creator` to build tests for what you have.
 
 > Running in an IDE with file access? Write the skill folder into the agent

@@ -164,7 +164,7 @@ Source: [declarative-agent-skills — Support matrix](https://learn.microsoft.co
 
 **Skill instructions "must be under 20,000 characters."** This is the only concrete instruction cap Microsoft publishes anywhere for the format. Treat it as the design budget per `SKILL.md`.
 
-The 8-skill ceiling, if it holds on the GitHub Copilot harness (Microsoft publishes it for Agent Builder only, and it is untested here), is the sharper constraint for this repo: six skills consume 75% of an agent's budget, leaving two slots for the user's own. It is an argument for the router advising users to load only the skill they need next, rather than all six at once.
+**The 8-skill ceiling does not hold on the GitHub Copilot harness.** Checked in a live tenant in 2026-10: an agent accepted nine or more skills with no refusal, listed them all in the components panel, and activated one past the eighth in a new chat. The real ceiling was not tested. The skill count still has a cost: every skill's `description` is in context on every turn, and descriptions compete for activation.
 
 ### Scripts do execute — inside a hard sandbox
 
