@@ -1,6 +1,5 @@
 """Tests for scripts/check_skills.py, run with: python3 -m unittest discover -s tests"""
 
-import os
 import shutil
 import subprocess
 import sys
@@ -98,6 +97,28 @@ class SourceRules(Fixture):
         [err] = self.errors()
         self.assertIn("skills/lines/SKILL.md", err)
         self.assertIn("lines", err)
+
+    def test_line_budget_boundary(self):
+        body = GOOD.format(name="edge")
+        self.skill("edge", body + "x\n" * (499 - body.count("\n")))
+        self.assertEqual(self.errors(), [])
+        self.setUp()
+        self.skill("edge", body + "x\n" * (500 - body.count("\n")))
+        [err] = self.errors()
+        self.assertIn("500 lines", err)
+
+    def test_character_budget_boundary(self):
+        body = GOOD.format(name="edge")
+        self.skill("edge", body + "y" * (19999 - len(body)))
+        self.assertEqual(self.errors(), [])
+        self.setUp()
+        self.skill("edge", body + "y" * (20000 - len(body)))
+        [err] = self.errors()
+        self.assertIn("20000 characters", err)
+
+    def test_description_at_limit_passes(self):
+        self.skill("max", "---\nname: max\ndescription: " + "x" * 1024 + "\n---\n")
+        self.assertEqual(self.errors(), [])
 
     def test_over_character_budget(self):
         self.skill("chars", GOOD.format(name="chars") + ("y" * 99 + "\n") * 200)
