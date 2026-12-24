@@ -46,13 +46,13 @@ Write options from what the maker has already said, not generic filler. A maker 
 **Ask for real material once,** right after the purpose questions, as a numbered question like any other:
 
 ```
-Q6. Can you attach what the agent will work from or produce? Use made-up or anonymised copies.
+Q<n>. Can you attach what the agent will work from or produce? Use made-up or anonymised copies.
 
   A. A finished example output, such as a past review report (recommended: it pins down the format better than any question)
   B. Sample inputs, such as two or three of the documents it will read
   C. Templates, checklists or policies it must follow
 
-Attach them now - or reply "none" to keep going.
+Attach them now, attach something else and say what it is, or reply "none" to keep going.
 ```
 
 Read what arrives and say in one line each which section it fills. Then cite it in later questions.
@@ -73,7 +73,7 @@ For a part that is a **workflow or an app**, interview only for its build brief 
 
 ### Splitting large tasks (section 11)
 
-Ask this right after purpose: it shapes every later choice.
+Ask this right after the material question: it shapes every later choice.
 
 Ask how big one run is: pages, files, rows, models. Treat the run as **not fitting** in one conversation when its inputs come to more than about 100 pages of text, more than a few attachments, or any attachment over 16 MiB (the per-file limit). The 100 pages is a starting point copilot-studio-evaluate tunes, not a measured limit: the model's real context size is a "check in your tenant" fact.
 
@@ -148,7 +148,7 @@ These are not confirmed. Whenever the design depends on one, write it as "check 
 1. What the harness is called in the create-agent flow, and that skill upload works there.
 2. How many skills one agent takes (nine or more fit in one test; the real ceiling is unknown).
 3. Whether a `SKILL.md` over 20,000 characters uploads and is followed.
-4. Whether bundled scripts run, which packages the sandbox has, and that it has no network.
+4. Whether bundled scripts run, which packages the sandbox has, and whether it has any network.
 5. How long an agent waits for a workflow it calls (100 seconds or 5 minutes).
 6. What the built-in "Generate with AI" produces for skills and test conversations.
 7. Whether "Add skill > From GitHub" exists in the portal.
