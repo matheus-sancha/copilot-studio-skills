@@ -14,7 +14,7 @@ Everything here is made up: the project (Demo Project Alpha), the parties (Examp
 | `04-quality-specification.pdf` | DPA-QS-004 Rev A, quality specification | 65 |
 | | **Total** | **208** |
 
-Each requirement `REQ-<area>-<nnn>` is met by a specification clause `SPEC-<area>-<nnn>` with the same number, has BOM lines that cite that clause, and is checked by inspection and test plan line `<area>-<nn>.2` in the quality specification. That shared numbering is how a reviewer lines the documents up.
+Each requirement `REQ-<area>-<nnn>` is met by a specification clause `SPEC-<area>-<nnn>` with the same number, has BOM lines that cite that clause, and is checked by inspection and test plan line `<area>-<nn>.2` in the quality specification. That shared numbering is how a reviewer lines the documents up. Sub-part quantities in the BOM (seal kits, fastener sets and the like) are whole multiples of their main line's quantity, and no requirement sets them.
 
 `generate_documents.py` writes the four PDFs, and gives the same files on every run. To change the documents, edit the script, run `python3 generate_documents.py` (it needs `reportlab`), and update this answer key to match. Every planted mismatch is marked `MISMATCH` in the script, and every decoy `decoy`.
 

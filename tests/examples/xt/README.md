@@ -2,11 +2,11 @@
 
 Synthetic test material for the first end-to-end example in [spec #29](https://github.com/matheus-sancha/copilot-studio-skills/issues/29): an agent that receives a 3D model of a subsea tree (XT) and helps the maker plan the assembly sequence of its tubing instrumentation. It writes the sequence document, a DE/PARA (from/to) spreadsheet, and colour-coded lines and 3D groups.
 
-Everything here is made up. The model is no real tree, project or company. The only standard it names is the STEP file format itself (ISO 10303-21, AP214), which every STEP file has to declare in its header.
+Everything here is made up. The model is no real tree, project or company. The only standard the file names is the STEP format's own header line, which every STEP file has to carry.
 
 ## The model
 
-`xt-instrumentation.stp` is a STEP AP214 assembly in millimetres. `generate_xt.py` writes it, and gives the same file on every run; the tables below are written from that script, so change both together.
+`xt-instrumentation.stp` is a STEP assembly in millimetres. `generate_xt.py` writes it, and gives the same file on every run; the tables below are written from that script, so change both together.
 
 - `XT-DEMO-01` is the top assembly. The tree body is a stand-in block, 1200 × 900 × 1800 mm, centred on the origin with z up.
 - Three instrumentation groups are subassemblies, each placed on a face of the body:
@@ -56,6 +56,7 @@ Any sequence that keeps these three rules is correct:
 An agent built with the four skills passes this example when each line holds:
 
 - [ ] The plan (`agent-plan.md`) packages the MS-Skills STEP reader as a custom skill, and the build hands over its install steps.
+- [ ] Every other tool, knowledge source and connected agent the plan names (for example, whatever writes the spreadsheet, the coloured lines and the 3D model) has install steps.
 - [ ] The agent reads the model with the STEP reader and reports it as an assembly of three instrumentation groups, 12 tubes and 16 components.
 - [ ] The assembly sequence document keeps all three sequence constraints, and gives a reason for each step's position.
 - [ ] The DE/PARA spreadsheet has one row per tube, 12 rows, each with group, from and to matching the answer key.

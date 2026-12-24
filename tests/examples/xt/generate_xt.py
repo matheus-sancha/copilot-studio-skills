@@ -87,6 +87,7 @@ class Writer:
     def __init__(self):
         self.lines = []
         self.next_id = 1
+        self.plane = None  # the one plane every face sits on, set once the origin frame exists
 
     def add(self, text):
         ref = self.next_id
@@ -101,17 +102,21 @@ class Writer:
         return self.add("DIRECTION('',(" + ",".join(f"{float(c):.1f}" for c in d) + "))")
 
 
+def cross(a, b):
+    return [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]]
+
+
 def prism_faces(w, a, b, half):
     """Side faces of a square prism of half-width `half` from a to b."""
     axis = [bb - aa for aa, bb in zip(a, b)]
     n = math.sqrt(sum(c * c for c in axis))
     axis = [c / n for c in axis]
     helper = (0, 0, 1) if abs(axis[2]) < 0.9 else (1, 0, 0)
-    u = [axis[1] * helper[2] - axis[2] * helper[1], axis[2] * helper[0] - axis[0] * helper[2], axis[0] * helper[1] - axis[1] * helper[0]]
+    u = cross(axis, helper)
     un = math.sqrt(sum(c * c for c in u))
     u = [c / un for c in u]
-    v = [axis[1] * u[2] - axis[2] * u[1], axis[2] * u[0] - axis[0] * u[2], axis[0] * u[1] - axis[1] * u[0]]
-    corners = [(su, sv) for su, sv in ((1, 1), (-1, 1), (-1, -1), (1, -1))]
+    v = cross(axis, u)
+    corners = [(1, 1), (-1, 1), (-1, -1), (1, -1)]
 
     def off(p, su, sv):
         return [p[i] + half * (su * u[i] + sv * v[i]) for i in range(3)]
@@ -183,11 +188,9 @@ def main():
         child_pd, child_rep = child
         nauo = w.add(f"NEXT_ASSEMBLY_USAGE_OCCURRENCE('{instance}','{instance}','',{parent_pd},{child_pd},$)")
         pds = w.add(f"PRODUCT_DEFINITION_SHAPE('','',{nauo})")
-        rr = w.next_id + 1
-        w.add(f"CONTEXT_DEPENDENT_SHAPE_REPRESENTATION(#{rr},{pds})")
-        idt = rr + 1
-        w.add(f"(REPRESENTATION_RELATIONSHIP('','',{child_rep},{parent_rep})REPRESENTATION_RELATIONSHIP_WITH_TRANSFORMATION(#{idt})SHAPE_REPRESENTATION_RELATIONSHIP())")
-        w.add(f"ITEM_DEFINED_TRANSFORMATION('','',{frame},{where})")
+        idt = w.add(f"ITEM_DEFINED_TRANSFORMATION('','',{frame},{where})")
+        rr = w.add(f"(REPRESENTATION_RELATIONSHIP('','',{child_rep},{parent_rep})REPRESENTATION_RELATIONSHIP_WITH_TRANSFORMATION({idt})SHAPE_REPRESENTATION_RELATIONSHIP())")
+        w.add(f"CONTEXT_DEPENDENT_SHAPE_REPRESENTATION({rr},{pds})")
 
     def axis(o, zdir, xdir, label):
         return w.add(f"AXIS2_PLACEMENT_3D('{label}',{w.point(o)},{w.direction(zdir)},{w.direction(xdir)})")

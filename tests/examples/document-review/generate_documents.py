@@ -2,7 +2,8 @@
 
     python3 generate_documents.py
 
-Needs reportlab (pip install reportlab). Writes one PDF per document next to this
+Needs reportlab (pip install reportlab); the committed PDFs were made with reportlab 5.0.1,
+and another version may give different bytes. Writes one PDF per document next to this
 script. Everything is made up: the project, the parties, the material grades and
 the document numbers. The deliberate mismatches are the `spec`, `qs` and `bom`
 overrides and the extra entries marked MISMATCH below; README.md lists them as the
@@ -413,7 +414,8 @@ PART_KINDS = [
     ("gasket", "nickel alloy NA-25"), ("test port plug", "nickel alloy NA-25"), ("nameplate", "stainless steel SS-16"), ("protective cap", "PEEK"),
 ]
 MATERIAL_ATTRS = ("material", "body material", "line material", "anode material")
-MATERIAL = {"external coating": "epoxy coating system CS-E3", "lifting set": "steel wire rope WR-1"}
+# Materials for components that have no material requirement of their own.
+MATERIAL_DEFAULTS = {"external coating": "epoxy coating system CS-E3", "lifting set": "steel wire rope WR-1"}
 # Components with no part of their own, or listed by tag or explicitly further down.
 BOM_SKIP = {"preservation", "packaging", "handling", "gate valves", "valve actuators", "instrumentation tubing", "pressure transmitters",
             "temperature transmitters", "transmitters", "instrument needle valves", "instrument junction boxes", "downstream choke instrumentation",
@@ -438,6 +440,11 @@ def bom():
                   [[f"{REQ_DOC} Rev C", "Project requirements"], [SPEC_DOC, "Technical specification"]])
     rows = [["Item", "Part number", "Description", "Material", "Qty", "Unit", "Spec clause"]]
     counter = {"item": 0, "pn": 4000}
+    material_of = dict(MATERIAL_DEFAULTS)
+    for code, name, items in SUBSYSTEMS:
+        for comp, attr, value, method, o in items:
+            if attr in MATERIAL_ATTRS:
+                material_of[comp] = o.get("bom_material", value)
 
     def line(desc, material, qty, unit, clause, number=None):
         counter["item"] += 10
@@ -450,21 +457,19 @@ def bom():
         seen = {}
         for n, (comp, attr, value, method, o) in enumerate(items, 1):
             seen.setdefault(comp, f"SPEC-{code}-{n:03d}")
-            if attr in MATERIAL_ATTRS:
-                MATERIAL[comp] = o.get("bom_material", value)
         for comp, clause in seen.items():
             if comp in BOM_SKIP:
                 continue
-            material = MATERIAL.get(comp) or pick(["low-alloy steel LA-4", "super duplex SD-25", "nickel alloy NA-25"], code, comp)
+            material = material_of.get(comp) or pick(["low-alloy steel LA-4", "super duplex SD-25", "nickel alloy NA-25"], code, comp)
             desc, qty = BOM_MAIN.get(comp, (f"{cap(comp)}, assembly", 1))
             line(desc, material, qty, "ea", clause)
             if comp in BOM_SINGLE:
                 continue
             for k, (kind, kind_material) in enumerate(PART_KINDS):
-                line(f"{cap(comp)}, {kind}", kind_material, pick([1, 2, 4, 8, 12], clause, k), "ea", clause)
+                line(f"{cap(comp)}, {kind}", kind_material, qty * pick([1, 2, 4], clause, k), "ea", clause)  # per unit of the main line
     line("Valve actuator, fail-safe closed", "low-alloy steel LA-4", 4, "ea", "SPEC-MV-005")  # MISMATCH M5: five actuated valves
-    line("Instrumentation tubing, 1/2 in OD, straight lengths", MATERIAL["instrumentation tubing"], 12, "m", "SPEC-IT-005")  # MISMATCH M2
-    line("Instrumentation tubing, 1/2 in OD, spare lengths", MATERIAL["instrumentation tubing"], 8, "m", "SPEC-IT-005")  # decoy D2: 12 m + 8 m = 20 m
+    line("Instrumentation tubing, 1/2 in OD, straight lengths", material_of["instrumentation tubing"], 12, "m", "SPEC-IT-005")  # MISMATCH M2
+    line("Instrumentation tubing, 1/2 in OD, spare lengths", material_of["instrumentation tubing"], 8, "m", "SPEC-IT-005")  # decoy D2: 12 m + 8 m = 20 m
     # Instruments and valves by tag. No line for PTT-2: MISMATCH M9.
     for tag, desc, clause in [("PT-A1", "Pressure transmitter", "SPEC-IT-001"), ("PT-B1", "Pressure transmitter", "SPEC-IT-001"), ("TT-A1", "Temperature transmitter", "SPEC-IT-007"),
                               ("NV-A1", "Needle valve 1/2 in", "SPEC-IT-008"), ("NV-A2", "Needle valve 1/2 in", "SPEC-IT-008"), ("NV-B1", "Needle valve 1/2 in", "SPEC-IT-008"),
