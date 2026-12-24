@@ -65,7 +65,7 @@ The file holds connection names and sign-in types, never a password, key or conn
 
 ### Installing what build hands over
 
-Build's `install-steps.md` gives the exact name and description to type for every part, and a check to run in **Preview** for each. The order matters: nothing is added before a part it refers to, and the instructions go in last, because they name every other part and they take effect at once, in the open chat too.
+Build's `install-steps.md` gives the exact name and description to type for every part, and a check to run in **Preview** for each. The order matters: nothing is added before a part it refers to, and the instructions go in after every part they name, because they take effect at once, in the open chat too. Only triggers, which start the agent rather than being named by it, come after them.
 
 1. **The agent**, if it doesn't exist yet, on the Microsoft Copilot harness.
 2. **Model:** **Build** > **Model**, as the plan names.
