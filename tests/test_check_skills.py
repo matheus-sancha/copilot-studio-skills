@@ -175,6 +175,16 @@ class Assets(Fixture):
         [err] = check_skills.check_assets(self.root, self.dist("one.md", "one.zip"))
         self.assertIn("one", err)
 
+    def test_diagnostics_are_not_released(self):
+        self.skill("one")
+        self.skill("probe", folder="diagnostics")
+        self.assertEqual(check_skills.check_assets(self.root, self.dist("one.md")), [])
+        self.setUp()
+        self.skill("one")
+        self.skill("probe", folder="diagnostics")
+        [err] = check_skills.check_assets(self.root, self.dist("one.md", "probe.md"))
+        self.assertIn("probe.md", err)
+
     def test_stray_asset(self):
         self.skill("one")
         [err] = check_skills.check_assets(self.root, self.dist("one.md", "ghost.zip"))
@@ -201,6 +211,19 @@ class EndToEnd(Fixture):
         (d / "references" / "a.md").write_text("x")
         result = self.run_check()
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+
+    def test_build_leaves_diagnostics_out_unless_asked(self):
+        self.skill("plain")
+        self.skill("probe", folder="diagnostics")
+        result = self.run_check()
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        dist = self.root / "out"
+        build = [shutil.which("pwsh"), "-NoProfile", "-File", str(self.root / "scripts" / "build-release.ps1"),
+                 "-OutputDir", str(dist), "-Verify"]
+        subprocess.run(build, check=True, capture_output=True)
+        self.assertEqual(sorted(p.name for p in dist.iterdir()), ["plain.md"])
+        subprocess.run(build + ["-Diagnostics"], check=True, capture_output=True)
+        self.assertEqual(sorted(p.name for p in dist.iterdir()), ["plain.md", "probe.md"])
 
     def test_failing_build_fails_the_check(self):
         # A skill whose name line the build can't read: the build throws.

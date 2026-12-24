@@ -18,7 +18,7 @@ Agent Skills that help a maker build agents in Microsoft Copilot Studio. These r
 
 ## How skills ask questions
 
-- The house interview style: one question per message, with 3–4 concrete options, one marked recommended, and an escape hatch for an answer the options miss. [`skills/copilot-agent-review/SKILL.md`](skills/copilot-agent-review/SKILL.md) shows it.
+- The house interview style: one question per message, with 3–4 concrete options, one marked recommended, and an escape hatch for an answer the options miss. [`skills/copilot-studio-plan/SKILL.md`](skills/copilot-studio-plan/SKILL.md) shows it.
 
 ## Data
 

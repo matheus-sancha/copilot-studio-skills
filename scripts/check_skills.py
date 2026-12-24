@@ -1,5 +1,5 @@
 """Repo check: every skill meets the Copilot Studio skill contract, and the
-release build makes one upload per skill.
+release build makes one upload per skill in skills/.
 
 The rules come from docs/research/copilot-studio-skill-contract.md. Copilot
 Studio skips a skill that breaks them with no error, so this check is the only
@@ -22,8 +22,10 @@ from pathlib import Path
 
 import yaml
 
-# Both folders ship as release assets, so both meet the contract.
+# Both folders are uploaded into an agent, so both meet the contract. Only
+# skills/ is released; the build makes diagnostics/ only with -Diagnostics.
 SOURCE_DIRS = ("skills", "diagnostics")
+RELEASE_DIRS = ("skills",)
 
 NAME_RE = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
 NAME_MAX = 64
@@ -37,8 +39,8 @@ LINES_MAX = 500
 ANSI_RE = re.compile(r"\x1b\[[0-9;]*m")
 
 
-def skill_dirs(root):
-    for source in SOURCE_DIRS:
+def skill_dirs(root, sources=SOURCE_DIRS):
+    for source in sources:
         base = root / source
         if base.is_dir():
             yield from sorted(p for p in base.iterdir() if p.is_dir())
@@ -142,8 +144,8 @@ def check_sources(root):
 
 
 def check_assets(root, dist):
-    """One <name>.md or <name>.zip per skill folder, and nothing else."""
-    expected = {folder.name for folder in skill_dirs(root)}
+    """One <name>.md or <name>.zip per released skill, and nothing else."""
+    expected = {folder.name for folder in skill_dirs(root, RELEASE_DIRS)}
     assets = sorted(p.name for p in dist.iterdir() if p.is_file())
     errors = []
     for name in sorted(expected):
