@@ -1,0 +1,25 @@
+name: Check skills
+
+# The repo check from spec #29: every skill against the skill contract, and
+# the release build making one upload per skill.
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pyyaml
+      # pwsh comes preinstalled on GitHub's Ubuntu runners.
+      - name: Test the check
+        run: python -m unittest discover -s tests -v
+      - name: Check the skills
+        run: python scripts/check_skills.py

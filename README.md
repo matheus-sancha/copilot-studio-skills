@@ -110,14 +110,22 @@ Stages 3 and 4 are skippable when the agent needs no tools and no custom skills.
 ```
 skills/       one folder per skill; SKILL.md plus any references
 diagnostics/  throwaway probes for checking tenant behaviour
-docs/         research notes behind the design decisions
-scripts/      builds the release assets from source
-tests/        synthetic material for the end-to-end examples, with answer keys
+docs/         research notes behind the design decisions, and the agent-plan.md format
+templates/    blank files the skills embed or bundle, such as agent-plan.md
+scripts/      builds the release assets and checks the skills
+tests/        tests for the check, and synthetic material for the end-to-end examples (tests/examples/)
 ```
 
 Releases carry the uploadable assets, built by `scripts/build-release.ps1`: a bare `.md` for a skill that is a single `SKILL.md`, a `.zip` for one that bundles anything. The repository itself stays source-only, except for the synthetic test files in `tests/examples/`: they are checked in next to the scripts that make them, so a tenant test can upload them without running anything.
 
 The script is where the packaging traps live. It refuses a skill whose frontmatter `name` does not match its folder, writes zip entries with forward slashes — `Compress-Archive` writes backslashes, which the format forbids and Copilot Studio can reject with no useful error — and `-Verify` checks every archive has `SKILL.md` at its root and no file carries a UTF-8 BOM.
+
+`scripts/check_skills.py` runs on every pull request. It checks each skill in `skills/` and `diagnostics/` against [the skill contract](docs/research/copilot-studio-skill-contract.md), because Copilot Studio skips a skill that breaks it with no error: valid YAML frontmatter, a `name` that follows the rules and matches its folder, a single-line `description` of at most 1024 characters, a `SKILL.md` under 500 lines and under 20,000 characters, and no folders inside `references/`. It then runs the release build with `-Verify` and fails unless the build makes exactly one `.md` or `.zip` per skill. Each failure names the file, or the skill whose release asset is wrong. To run it locally you need Python 3 with PyYAML, and `pwsh`:
+
+```
+python3 scripts/check_skills.py
+python3 -m unittest discover -s tests
+```
 
 ## Status
 
