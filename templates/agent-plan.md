@@ -56,17 +56,21 @@
 
 ### Workflows
 
-| Workflow | What it is for | Build brief | Status |
-|---|---|---|---|
-| none | | | |
+| Workflow | What it is for | Build brief | Connection or sign-in | Status |
+|---|---|---|---|---|
+| none | | | | |
 
 ### Work IQ
 
-- <none, or what the agent reads through it and why>
+| What the agent reads | What it is for | Sign-in | Status |
+|---|---|---|---|
+| none | | | |
 
 ### Computer use
 
-- <none, or which app or site, what the agent does there, and what it must never click>
+| App or site | What the agent does there | What it must never do | Sign-in | Status |
+|---|---|---|---|---|
+| none | | | | |
 
 ## 6. Knowledge sources
 

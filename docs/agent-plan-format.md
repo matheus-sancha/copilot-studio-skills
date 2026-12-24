@@ -1,6 +1,6 @@
 # The `agent-plan.md` format
 
-`agent-plan.md` is the one file the four skills pass between them (spec [#29](https://github.com/matheus-sancha/copilot-studio-skills/issues/29)). The plan skill writes it, build and evaluate read and update it, and the maker saves the newest copy and uploads it again at the start of every new chat. Nothing else carries the design from one conversation to the next.
+`agent-plan.md` is the one file the four skills pass between them (spec [#29](https://github.com/matheus-sancha/copilot-studio-skills/issues/29)). The router starts it with the need, the plan skill writes the design, build and evaluate read and update it, and the maker saves the newest copy and uploads it again at the start of every new chat. Nothing else carries the design from one conversation to the next.
 
 The blank template is [`templates/agent-plan.md`](../templates/agent-plan.md). A skill either embeds it in its `SKILL.md` or bundles a copy in its own `references/` folder, because an uploaded skill carries only its own files.
 
@@ -31,7 +31,7 @@ Every row that becomes something the maker installs or builds (a skill, tool, kn
 | Section | What goes in it | Writes | Updates | Reads |
 |---|---|---|---|---|
 | **Status** | Format version (`1`), the skill that last updated the file and when, and the next step: which skill to run and what to ask it | every skill | every skill | every skill |
-| **1. Need** | Whether the need is an agent, a workflow, an app or a mix; the need in the maker's words; and the list of parts, each pointing to where it is planned | router | plan, if the interview changes the split | plan, build |
+| **1. Need** | Whether the need is an agent, a workflow, an app or a mix; the need in the maker's words; and the list of parts, each pointing to where it is planned | router | plan: fills it when empty (the maker started at plan) and updates it if the interview changes the split | plan, build |
 | **2. Purpose** | Who uses the agent and where; the job it does, what goes in and what comes out; what is out of scope; when it escalates and to whom; numbered success criteria a person can check on one answer | plan | evaluate, when a round shows a criterion was wrong | build, evaluate |
 | **3. Instructions** | The rules the agent's instructions must state, the tone and format of answers, and which instructions file was handed over | plan (rules, tone) | build (file handed over), evaluate (rules changed by a round) | build, evaluate |
 | **4. Custom skills** | One row per skill: name (lowercase-hyphen, per the [skill contract](research/copilot-studio-skill-contract.md)), what it is for, whether it is written new or an existing skill packaged (such as the MS-Skills STEP reader), `.md` or `.zip`, any scripts, status | plan | build (status), evaluate (changes) | build, evaluate |
