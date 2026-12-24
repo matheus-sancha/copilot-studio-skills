@@ -43,9 +43,17 @@ Write options from what the maker has already said, not generic filler. A maker 
 
 **Test every answer** against its section's acceptance test below. If it fails, say in one line what is missing and ask again. A vague answer accepted now becomes a vague agent later.
 
-**Ask for real material once,** right after the purpose questions:
+**Ask for real material once,** right after the purpose questions, as a numbered question like any other:
 
-> Attach anything the agent will work from or produce: sample inputs, a finished example output, templates, checklists, policies. Use made-up or anonymised copies. Say "none" to keep going.
+```
+Q6. Can you attach what the agent will work from or produce? Use made-up or anonymised copies.
+
+  A. A finished example output, such as a past review report (recommended: it pins down the format better than any question)
+  B. Sample inputs, such as two or three of the documents it will read
+  C. Templates, checklists or policies it must follow
+
+Attach them now - or reply "none" to keep going.
+```
 
 Read what arrives and say in one line each which section it fills. Then cite it in later questions.
 
@@ -69,6 +77,8 @@ Ask this right after purpose: it shapes every later choice.
 
 Ask how big one run is: pages, files, rows, models. Treat the run as **not fitting** in one conversation when its inputs come to more than about 100 pages of text, more than a few attachments, or any attachment over 16 MiB (the per-file limit). The 100 pages is a starting point copilot-studio-evaluate tunes, not a measured limit: the model's real context size is a "check in your tenant" fact.
 
+If it fits, answer the first field `yes` and write `none` in the other five.
+
 If it does not fit, every field of section 11 must be filled:
 
 - **Unit of work** - one document, one chapter, N pages, one assembly group. Prefer a unit that has meaning to the task over a bare page count, so a finding never straddles two units.
@@ -87,7 +97,7 @@ Patterns to offer as options: one unit per conversation with a running results f
 
 ### Custom skills (section 4)
 
-A skill is a procedure or a body of reference the agent applies on demand: producing a document, following a checklist, reading a file format. For each, decide the name (lowercase letters, numbers and single hyphens), what it is for, whether it is **written new** or an **existing skill packaged** (ask where the existing one comes from, for example the MS-Skills STEP reader), `.md` or `.zip`, and any scripts and what they do. Scripts run in a sandbox with no network; which packages it has is "check in your tenant".
+A skill is a procedure or a body of reference the agent applies on demand: producing a document, following a checklist, reading a file format. For each, decide the name (lowercase letters, numbers and single hyphens), what it is for, whether it is **written new** or an **existing skill packaged** (ask where the existing one comes from, for example the MS-Skills STEP reader), `.md` or `.zip`, and any scripts and what they do. Whether bundled scripts run, which packages the sandbox has and whether it has any network are "check in your tenant" (fact 4 below), so a skill whose script is load-bearing records that check.
 
 ### Tools (section 5)
 
@@ -129,14 +139,14 @@ One `### Build brief: <name>` block per workflow or app the design names (from s
 
 ### Evaluation (section 13)
 
-Leave it for copilot-studio-evaluate: `Test set: not built`, and list under "What the set covers" each rule, scope boundary, escalation and splitting step it must test.
+Leave the test set for copilot-studio-evaluate: `Test set: not built`. For **User profile to run it under**, name the account type that has every connection section 5 needs (for example "a test user with the SharePoint and Outlook connections signed in"), or `none` when section 5 is all `none`. List under "What the set covers" each rule, scope boundary, escalation and splitting step it must test.
 
 ## 4. Facts to check in the tenant
 
 These are not confirmed. Whenever the design depends on one, write it as "check in your tenant" where it is used and add it to section 14:
 
 1. What the harness is called in the create-agent flow, and that skill upload works there.
-2. How many skills one agent takes (10 or more fit in one test; the real ceiling is unknown).
+2. How many skills one agent takes (nine or more fit in one test; the real ceiling is unknown).
 3. Whether a `SKILL.md` over 20,000 characters uploads and is followed.
 4. Whether bundled scripts run, which packages the sandbox has, and that it has no network.
 5. How long an agent waits for a workflow it calls (100 seconds or 5 minutes).
@@ -147,14 +157,14 @@ Also check in the tenant: that each named connector exists and which models are 
 
 ## 5. Checkpoints
 
-The file is the only memory between chats. Hand the maker the current `agent-plan.md` after section 11 and again after section 8, with one line: "Save this; if the chat ends, attach it in a new chat and I'll carry on." The maker keeps only the newest copy.
+The file is the only memory between chats. Hand the maker the current `agent-plan.md` after section 11 and again after section 8, with **Status** updated (`Last updated by: plan, <today>`, next step: "copilot-studio-plan, carry on the interview"), and one line: "Save this; if the chat ends, attach it in a new chat and I'll carry on." The maker keeps only the newest copy.
 
 ## 6. Write the plan
 
 1. Fill the template. Keep every heading with its exact text and number; never add a top-level section. Every section holds content or `none`. Every installable row has `Status: planned`.
 2. Section 1 lists every part, each pointing to where it is planned.
 3. Section 14 holds each open question and each "check in your tenant" fact the design depends on.
-4. **Status:** `Format: 1`, `Last updated by: plan, <today>`, and the next step: "Run copilot-studio-build with this file attached and ask it to build the agent."
+4. **Status:** `Format: 1`, `Last updated by: plan, <today>`, and the next step: "Run copilot-studio-build with this file attached and ask it to build the agent" (or "...to hand over the build briefs" when the need has no agent part).
 5. Keep it short: decisions and one-line summaries, never pasted documents.
 
 Before handing over, check: no `<placeholder>` is left; every section has content or `none`; if section 11 says the run does not fit, all its fields are filled; every workflow or app has a build brief; every tool, knowledge source and connected agent says what it is for; no secret appears anywhere.
@@ -173,4 +183,4 @@ Reply A, B or C - or describe it yourself.
 
 On A, give `agent-plan.md` as a file to download, and tell the maker:
 
-> Save this file; it is the only copy of the design. Next: upload copilot-studio-build to this agent if it isn't there yet, then start a new chat (a skill uploaded mid-chat isn't seen until the next one), attach `agent-plan.md` and ask it to build the agent.
+> Save this file; it is the only copy of the design. Next: upload copilot-studio-build to this agent if it isn't there yet, then start a new chat (a skill uploaded mid-chat isn't seen until the next one), attach `agent-plan.md` and ask it to build the agent (or to hand over the build briefs, when there is no agent part).
