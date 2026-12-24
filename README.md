@@ -110,7 +110,8 @@ Stages 3 and 4 are skippable when the agent needs no tools and no custom skills.
 ```
 skills/       one folder per skill; SKILL.md plus any references
 diagnostics/  throwaway probes for checking tenant behaviour
-docs/         research notes behind the design decisions
+docs/         research notes behind the design decisions, and the agent-plan.md format
+templates/    blank files the skills embed or bundle, such as agent-plan.md
 scripts/      builds the release assets from source
 ```
 
