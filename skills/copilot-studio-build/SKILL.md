@@ -21,7 +21,7 @@ Everything you produce is a file the maker downloads or text they paste. You can
 ```
 Q1. I build an agent from its plan, and I don't have one. How do you want to go on?
 
-  A. Run copilot-studio-plan first: it interviews you and writes agent-plan.md (recommended)
+  A. Run copilot-studio-plan first: it interviews you and writes agent-plan.md (recommended: build writes only what a plan decided)
   B. Upload agent-plan.md now, if you have one from an earlier chat
   C. Only package an existing skill into a zip: attach it
 
@@ -69,7 +69,7 @@ The maker supplies the skill: a folder's files or a `.zip`, for example the MS-S
 Q<n>. The plan packages <skill> from <source>. How will you give it to me?
 
   A. Attach its .zip, as downloaded from <source> (recommended: one file, folders kept)
-  B. Attach its files one by one; I rebuild the folders from their names
+  B. Attach its files, and say each one's folder (for example scripts/parse_step.py)
   C. It isn't available: write a new skill instead (that changes the design, so copilot-studio-plan decides)
 
 Reply A, B or C - or describe it yourself.
@@ -77,7 +77,13 @@ Reply A, B or C - or describe it yourself.
 
 Package it as [`references/custom-skills.md`](references/custom-skills.md) says under **Package**. You may fix what is mechanical: a wrapper folder, backslashes in paths, a byte-order mark, the zip's file name. Change nothing in the skill's own instructions: it is someone else's tested work. A rule the skill breaks that isn't mechanical (a name another skill in the agent has, a `SKILL.md` over the size budget) goes to the maker as a question, with options.
 
-Done when the zip passed the packager, or the maker has the problem and a choice of fixes.
+**With no plan** (packaging only), hand over here: the zip, any `note:` lines in a sentence each, and:
+
+> Upload it: **Build** tab > **Skills** > **Add skill** > **Upload a skill**, and drop in `<name>.zip`. Then **start a new chat**: a skill uploaded into a running chat doesn't reach it, and looks exactly like one that failed. Keep the zip: a skill downloaded back out of Copilot Studio loses its other files.
+
+With a plan, go on to step 5.
+
+Done when the zip passed the packager, or the maker has the problem and a choice of fixes; with no plan, when the maker also has the upload and new-chat steps.
 
 ## 5. Write the instructions
 

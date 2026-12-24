@@ -14,6 +14,9 @@ sys.path.insert(0, str(REPO / "skills" / "copilot-studio-build" / "scripts"))
 
 import package_skill  # noqa: E402
 
+sys.path.insert(0, str(REPO / "scripts"))
+import check_skills  # noqa: E402
+
 GOOD = "---\nname: {name}\ndescription: Reads one file type. Use when testing.\n---\n\n# Body\n"
 
 
@@ -110,11 +113,17 @@ class Packager(unittest.TestCase):
         self.assertEqual(problems, [])
         self.assertTrue(any(".stp" in n for n in notes))
 
-    def test_simple_parser_matches_yaml_on_the_rules(self):
-        meta = package_skill.simple_yaml("name: tube-reader\ndescription: \"Reads: tubes\"\nlicense: MIT")
-        self.assertEqual(meta["description"], "Reads: tubes")
-        with self.assertRaises(ValueError):
-            package_skill.simple_yaml("description: Reads: tubes")
+    def test_over_the_character_budget(self):
+        text = GOOD.format(name="tube-reader") + ("x" * 99 + "\n") * 200
+        self.assertProblem(self.folder(text=text), "characters")
+
+    def test_folders_nested_too_deep(self):
+        self.assertProblem(self.folder(extra=["assets/a/b/c/model.png"]), "deep")
+
+    def test_rules_match_the_repo_check(self):
+        for rule in ("NAME_MAX", "DESCRIPTION_MAX", "COMPATIBILITY_MAX", "CHARS_MAX", "LINES_MAX"):
+            self.assertEqual(getattr(package_skill, rule), getattr(check_skills, rule), rule)
+        self.assertEqual(package_skill.NAME_RE.pattern, check_skills.NAME_RE.pattern)
 
 
 if __name__ == "__main__":

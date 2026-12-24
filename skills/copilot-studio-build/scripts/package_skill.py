@@ -9,15 +9,16 @@ are always taken.
 
 Prints "problem: ..." for each rule broken (no zip is written), "note: ..."
 for each change made or risk found, and "ok: <path>" for the zip written.
-Exit code 1 on any problem. Standard library only: PyYAML is used when present.
+Exit code 1 on any problem. Needs PyYAML, which the sandbox has.
 """
 
 import argparse
 import re
 import sys
-import tempfile
 import zipfile
 from pathlib import Path, PurePosixPath
+
+import yaml
 
 BUILD_SKILLS = ("copilot-studio-router", "copilot-studio-plan", "copilot-studio-build", "copilot-studio-evaluate")
 NAME_RE = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
@@ -81,33 +82,11 @@ def frontmatter(text):
         raise ValueError("the frontmatter has no closing '---' line")
     block = "\n".join(lines[1:end])
     try:
-        import yaml
-    except ImportError:
-        return simple_yaml(block)
-    try:
         data = yaml.safe_load(block)
     except yaml.YAMLError as e:
         raise ValueError(f"invalid YAML frontmatter ({str(e).splitlines()[0]}); quote a value that holds a colon")
     if not isinstance(data, dict):
         raise ValueError("the frontmatter is not a YAML mapping")
-    return data
-
-
-def simple_yaml(block):
-    """Top-level 'key: value' lines only; enough for name and description."""
-    data = {}
-    for line in block.splitlines():
-        if not line.strip() or line[0] in " \t#":
-            continue
-        key, sep, value = line.partition(":")
-        if not sep:
-            raise ValueError(f"invalid YAML frontmatter line '{line}'")
-        value = value.strip()
-        if value[:1] in ("'", '"') and value[-1:] == value[:1]:
-            value = value[1:-1]
-        elif ": " in value:
-            raise ValueError(f"invalid YAML frontmatter: the value of '{key}' holds a colon; quote it")
-        data[key.strip()] = value
     return data
 
 

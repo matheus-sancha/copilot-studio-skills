@@ -22,6 +22,8 @@ Write `instructions.md` in plain Markdown with these headings, in this order. Le
 
 Copy each rule from section 3 as a direct order with its reason: "Never mark a document approved: approval belongs to the quality lead." The reason lets the agent apply the rule to cases the plan didn't list. Add no rule the plan doesn't hold.
 
+Also turn into rules what section 5 says the agent may and may not change through **Work IQ**, and each **What it must never do** under **Computer use**: no portal setting for them is confirmed, so the instructions are where they hold.
+
 A success criterion in 2. Purpose that no rule makes the agent meet (for example "every finding cites a page" with no rule about citing) is a design gap: list it in your hand-over and in **14. Open questions**. Success criteria themselves stay out of the instructions: evaluate tests them.
 
 ### Using your parts
@@ -51,7 +53,7 @@ A run is 200 to 1,000 pages: more than one conversation holds.
 
 ## Check before handing over
 
-- Every rule in section 3 is there, and no rule the plan doesn't hold.
+- Every rule in section 3 is there, with the Work IQ and computer-use limits from section 5, and no rule the plan doesn't hold.
 - Every part in sections 4 to 7 that the agent uses is named exactly as installed.
 - Nothing contradicts: a rule doesn't forbid what a part is there to do.
 - No secret, connection string or real person's name.
