@@ -30,7 +30,7 @@ Every row that becomes something the maker installs or builds (a skill, tool, kn
 
 | Section | What goes in it | Writes | Updates | Reads |
 |---|---|---|---|---|
-| **Status** | Format version (`1`), the skill that last updated the file and when, and the next step: which skill to run and what to ask it | every skill | every skill | every skill |
+| **Status** | Format version (`1`), the skill that last updated the file and when, and the next step: which skill to run and what to ask it, or `ready: …` (evaluate, on a pass) or `none: …` (build, for a plan with no agent part) when no skill is next | every skill | every skill | every skill |
 | **1. Need** | Whether the need is an agent, a workflow, an app or a mix; the need in the maker's words; and the list of parts, each pointing to where it is planned | router | plan: fills it when empty (the maker started at plan) and updates it if the interview changes the split | plan, build |
 | **2. Purpose** | Who uses the agent and where; the job it does, what goes in and what comes out; what is out of scope; when it escalates and to whom; numbered success criteria a person can check on one answer | plan | evaluate, when a round shows a criterion was wrong | build, evaluate |
 | **3. Instructions** | The rules the agent's instructions must state, the tone and format of answers, and which instructions file was handed over | plan (rules, tone) | build (file handed over), evaluate (rules changed by a round) | build, evaluate |
