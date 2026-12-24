@@ -107,7 +107,7 @@ Done when section 1 has a kind, the need in the maker's words and one row per pa
 - It starts with `none:` (build writes this when the plan has no agent part): no skill is next. Give the maker the step it names, such as building each workflow or app in the designer from its build brief.
 - It names a skill: name that skill, with the request it gives.
 
-Only when Next step is empty or none of these, check these rows in order and take the first that matches. A plan **has an agent part** when section 1's **Parts** has a row of kind `agent`.
+Only when Next step is empty or matches none of the three, check these rows in order and take the first that matches. A plan **has an agent part** when section 1's **Parts** has a row of kind `agent`.
 
 | Where the plan stands | Next skill |
 |---|---|

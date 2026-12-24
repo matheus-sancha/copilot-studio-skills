@@ -295,7 +295,7 @@ The agent passes when a full run has every conversation passing every method, an
 - Remind the maker that the methods don't check everything: list the success criteria from **2. Purpose** that no method checks, for them to judge by hand on a few answers.
 - List the manual checks (uploads, triggers) once more.
 - Suggest adding a case whenever the live agent fails in a new way, and running the set after every change to the agent.
-- Record the passing run as a round in the **Evaluation log**, and set **Status**: **Last updated by** `evaluate, <date>`, and **Next step** to exactly this wording, which `copilot-studio-router` looks for:
+- Record the passing run as a round in the **Evaluation log**, and set **Status**: **Last updated by** `evaluate, <date>`, and **Next step** to this wording (`copilot-studio-router` reads the `ready:` prefix):
 
   `ready: the agent passed two runs in a row. Delete the four Copilot Studio skills from the agent before publishing.`
 
