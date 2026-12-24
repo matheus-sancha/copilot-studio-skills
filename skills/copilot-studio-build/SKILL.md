@@ -15,7 +15,7 @@ Everything you produce is a file the maker downloads or text they paste. You can
 ## 1. Start
 
 1. If the maker attached `agent-plan.md`, read all of it before saying anything, and never ask for what it holds.
-2. **No plan, and the maker only wants a skill packaged:** go to step 4. Packaging needs no plan.
+2. **No plan, and the maker only wants a skill packaged:** go to **4. Package an existing skill** below. Packaging needs no plan.
 3. **No plan otherwise:** ask one question:
 
 ```
@@ -85,17 +85,17 @@ With a plan, go on to step 5.
 
 Done when the zip passed the packager, or the maker has the problem and a choice of fixes; with no plan, when the maker also has the upload and new-chat steps.
 
-## 5. Write the instructions
-
-Follow [`references/instructions.md`](references/instructions.md). Write them after the skills and the tool steps, because they use the names those parts are installed under.
-
-Done when `instructions.md` states every rule in section 3, names every installed part with when to use it, and carries the split from section 11.
-
-## 6. Write the install steps
+## 5. Write the install steps
 
 Follow [`references/install-steps.md`](references/install-steps.md): one `install-steps.md` with a numbered section per part, in install order. Every step that depends on a fact the skills can't confirm says "check in your tenant".
 
 Done when every tool, knowledge source, connected agent and trigger on the work list, and the model and memory, has its section in `install-steps.md`.
+
+## 6. Write the instructions
+
+Follow [`references/instructions.md`](references/instructions.md). Write them after the skills and the install steps, because they use the names those parts are installed under.
+
+Done when `instructions.md` states every rule in section 3, names every installed part with when to use it, and carries the split from section 11.
 
 ## 7. Hand over the workflows and apps
 

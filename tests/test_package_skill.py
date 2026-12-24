@@ -120,6 +120,9 @@ class Packager(unittest.TestCase):
     def test_folders_nested_too_deep(self):
         self.assertProblem(self.folder(extra=["assets/a/b/c/model.png"]), "deep")
 
+    def test_too_many_files(self):
+        self.assertProblem(self.folder(extra=[f"references/r{i}.md" for i in range(350)]), "files, over")
+
     def test_rules_match_the_repo_check(self):
         for rule in ("NAME_MAX", "DESCRIPTION_MAX", "COMPATIBILITY_MAX", "CHARS_MAX", "LINES_MAX"):
             self.assertEqual(getattr(package_skill, rule), getattr(check_skills, rule), rule)
