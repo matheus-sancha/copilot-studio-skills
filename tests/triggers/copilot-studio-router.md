@@ -5,7 +5,7 @@ Run each prompt in a new chat of a test agent on the Microsoft Copilot harness, 
 ## Must fire
 
 1. I want to build something in Copilot Studio. Where do I start?
-2. Help me build an agent that reviews engineering documents against the project requirements.
+2. I need something that reviews engineering documents against the project requirements. Where do I start?
 3. We get supplier specs every week and someone checks them by hand against our requirements. Can Copilot Studio help?
 4. Is this an agent or a workflow? Every Monday I need the new drawing revision copied from SharePoint and the change list emailed to the lead.
 5. I need inspectors to log tubing tests on a screen and an assistant that flags failed ones. What do I build?
@@ -13,7 +13,7 @@ Run each prompt in a new chat of a test agent on the Microsoft Copilot harness, 
 7. Here is my agent-plan.md. (attached, with no other request)
 8. I have a 3D model of a subsea tree and want something that writes the instrumentation assembly sequence. Which skill do I use?
 9. I don't know whether I need an agent, a workflow or an app. Here is what I want to do: track approvals for material requests.
-10. My plan changed: the agent now also has to send a weekly summary. Where does that go?
+10. My need changed: on top of the review, a summary must go out every Friday. Is that still an agent, or something else?
 
 ## Must not fire
 

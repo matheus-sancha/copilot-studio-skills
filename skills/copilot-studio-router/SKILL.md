@@ -59,7 +59,8 @@ Ask **at most three** questions, one per message, in this form:
 ```
 Q1. When the work is done, how does the result reach people?
 
-  A. They ask in a chat and get an answer or a file (recommended)
+  A. They ask in a chat and get an answer or a file (recommended:
+     you said people bring the documents and ask about them)
   B. It runs by itself on an event or schedule and sends or stores the result
   C. They open a screen to enter, check or approve records
   D. More than one of these
@@ -100,12 +101,17 @@ Done when section 1 has a kind, the need in the maker's words and one row per pa
 
 ## Step 4: Name the next skill
 
+Check the rows in order and take the first that matches:
+
 | Where the plan stands | Next skill |
 |---|---|
-| No design yet: sections 2 to 12 still hold the template's placeholders | `copilot-studio-plan` |
-| The design is written and a row is `planned` or `changed` | `copilot-studio-build` |
-| Every row is `handed over` or `installed`, and section 13 has no test set yet or a round still fails | `copilot-studio-evaluate` |
-| The last evaluation round passed and every row is `installed` | None: the agent is ready. Tell the maker to delete the four skills before publishing |
+| **Status > Next step** names `copilot-studio-plan`, or any of sections 2 to 12 still holds a template placeholder (text in `<angle brackets>`): the design isn't finished | `copilot-studio-plan`, to finish the interview |
+| A row is `planned` or `changed` | `copilot-studio-build` |
+| No evaluation round has passed yet | `copilot-studio-evaluate`. If a row is only `handed over`, tell the maker to install it first with the steps build gave them |
+| The last round passed, but a row is only `handed over` | Install it with build's steps, then `copilot-studio-evaluate` for one more round |
+| The last round passed and every row is `installed` | None: the agent is ready. Tell the maker to delete the four skills before publishing |
+
+A section that doesn't apply says `none`; that counts as finished, not as a placeholder.
 
 A new need always goes to `copilot-studio-plan`, whatever its kind: the plan skill designs the agent and writes the build brief for each workflow or app. The router never sends a maker straight to build.
 
