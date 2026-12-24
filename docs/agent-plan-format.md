@@ -24,6 +24,8 @@ Every row that becomes something the maker installs or builds (a skill, tool, kn
 | `installed` | The maker said it is in the agent |
 | `changed` | Evaluate changed it after a round; build hands it over again |
 
+Sections 3 and 9 to 11 have no **Status** cell. When evaluate changes one of their lines, it writes `changed in evaluation round <n>` beside it (in section 3, in **File handed over**). Build acts on that marker, then replaces it with `rebuilt after evaluation round <n>`, so that a skill reading the plan later sees the change as handed over.
+
 ## Sections
 
 "Writes" means the skill that fills the section; "updates" means a skill that changes it later; "reads" means a skill that needs it to do its job.
