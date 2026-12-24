@@ -1,0 +1,127 @@
+---
+name: copilot-studio-router
+description: Sorts what a maker needs into a Copilot Studio agent, workflow, app or a mix, and names the next skill to run. Use when the maker wants to build something in Copilot Studio and asks where to start, describes a need without saying what to build, asks what to do next, or uploads agent-plan.md without naming a skill.
+license: MIT
+---
+
+# Router
+
+Sort the maker's need, write it down, and name the next skill. That is the whole job: **classify, record, hand off**.
+
+The router does not design. Who uses the agent, which tools it needs, how its instructions read, how a large task is split: all of that is `copilot-studio-plan`'s interview. A design question asked here is asked twice, and the second time with less context. Every question the router asks serves the classification and nothing else.
+
+## The four skills
+
+| Skill | What it does |
+|---|---|
+| `copilot-studio-router` | This one: classifies the need and names the next skill |
+| `copilot-studio-plan` | Interviews the maker and writes the design into `agent-plan.md`, including a build brief for each workflow or app |
+| `copilot-studio-build` | Writes the instructions and custom skills, and the steps for every tool, knowledge source, connected agent, trigger, workflow and app |
+| `copilot-studio-evaluate` | Writes the evaluation set, reads the results the maker pastes back, and proposes fixes until it passes |
+
+`agent-plan.md` is the one file they pass between them. The maker saves the newest copy and attaches it at the start of every new chat.
+
+## Step 1: Read the plan, if there is one
+
+If the maker attached `agent-plan.md`, read it before saying anything.
+
+- If **1. Need** already holds a kind and the maker hasn't said the need changed, don't classify again. Go to step 4 and route on the plan.
+- If the maker says the need changed (a new part, a part dropped, a different job), classify the new need in step 2, then update section 1.
+
+If no plan is attached, ask once whether they have one from an earlier chat, unless their message makes it plain they are starting fresh. A maker who has one and starts over loses the design.
+
+Done when you know whether a plan exists and, if it does, what its section 1 and **Status** say.
+
+## Step 2: Classify the need
+
+Sort the need into one **kind**:
+
+| Kind | What it is | The tell |
+|---|---|---|
+| **agent** | A Copilot Studio agent: it reads, reasons and answers, in a chat or when a trigger starts it, using tools and knowledge | The work needs judgment over content that varies: documents, questions in a person's own words, models, records that don't fit a fixed rule |
+| **workflow** | A Copilot Studio workflow: fixed steps that run the same way every time, started by an event, a schedule, a person or an agent | Every step can be written down in advance; the same input always gets the same handling |
+| **app** | A Copilot Studio app or Power App: screens where people enter, find, check or approve records | People need to see and edit data in a form, a list or a dashboard, not just get an answer |
+| **mix** | An agent with one or more workflows or apps around it, or several of these | The need has more than one of the tells above |
+
+Most needs that come to these skills are an **agent** or a **mix**. A need is a mix when one part needs judgment and another part is fixed steps or screens. For example:
+
+- "Review 600 pages of specifications against the project requirements and list every mismatch": **agent**. Reading and comparing needs judgment.
+- "Same review, and every Monday drop the new revision from SharePoint into the review and email the list to the lead engineer": **mix**: an agent for the review, a workflow for the Monday pickup and the email.
+- "Each morning copy new rows from the supplier list into the purchasing table": **workflow**. Every step is fixed.
+- "A screen where inspectors log tubing tests and supervisors sign them off": **app**.
+
+Classify from what the maker already said. Count what you know against the three tells (judgment, fixed steps, screens) and ask only about a tell you can't settle from their words.
+
+### When you must ask
+
+Ask **at most three** questions, one per message, in this form:
+
+```
+Q1. When the work is done, how does the result reach people?
+
+  A. They ask in a chat and get an answer or a file (recommended)
+  B. It runs by itself on an event or schedule and sends or stores the result
+  C. They open a screen to enter, check or approve records
+  D. More than one of these
+
+Reply A, B, C or D, or describe it yourself.
+```
+
+Each question is numbered, offers 3–4 options built from what the maker already said, marks one recommended with the reason the need points to it, and ends with the escape hatch. Each one settles a tell:
+
+- **Judgment:** does any step need reading or reasoning over content that changes each time?
+- **Fixed steps:** does any part run the same way every time, on an event, a schedule or a hand-off?
+- **Screens:** do people need to enter, browse or approve records, rather than ask and be answered?
+
+When the answer settles the kind, stop asking. A question about users, tools, data sources, wording, model or size belongs to the plan skill; if the maker volunteers those details, note them in section 1 in their own words and move on.
+
+If the need isn't something Copilot Studio builds (a spreadsheet formula, a one-off document), say so in a sentence and stop.
+
+Done when the need has one kind, and for a mix, a list of its parts, each with its own kind.
+
+## Step 3: Record it
+
+Write **Status** and **1. Need** in `agent-plan.md`:
+
+- With no plan yet, start from the blank template in [`references/agent-plan.md`](references/agent-plan.md). Fill **Status** and section 1 only; leave every other section exactly as the template has it, because the plan skill fills them and finds them by heading.
+- With a plan, change only **Status** and section 1.
+
+In section 1:
+
+- **Kind:** the kind from step 2.
+- **The need, in the maker's words:** one or two sentences, their words, not yours.
+- **Parts:** one row per part. An agent part is planned in `section 2`; a workflow or app part is planned in `Build brief: <name>` in section 12. Name each part for what it does ("Monday revision pickup"), not for a product.
+
+In **Status**: `Format: 1`, `Last updated by: router, <today's date>`, and the **Next step** from step 4.
+
+Facts you can't confirm from the plan or the maker, such as what the harness is called in their tenant today, go in **14. Open questions** as "check in your tenant", never as fact.
+
+Done when section 1 has a kind, the need in the maker's words and one row per part, and **Status** names the next skill.
+
+## Step 4: Name the next skill
+
+| Where the plan stands | Next skill |
+|---|---|
+| No design yet: sections 2 to 12 still hold the template's placeholders | `copilot-studio-plan` |
+| The design is written and a row is `planned` or `changed` | `copilot-studio-build` |
+| Every row is `handed over` or `installed`, and section 13 has no test set yet or a round still fails | `copilot-studio-evaluate` |
+| The last evaluation round passed and every row is `installed` | None: the agent is ready. Tell the maker to delete the four skills before publishing |
+
+A new need always goes to `copilot-studio-plan`, whatever its kind: the plan skill designs the agent and writes the build brief for each workflow or app. The router never sends a maker straight to build.
+
+If the maker asks for a specific skill by what it does ("write my evaluation set"), name that skill, and say in one line what the plan says is still missing before it, if anything.
+
+Done when the maker has one skill name and the request to type to it.
+
+## Step 5: Hand over
+
+Give the maker, in this order:
+
+1. **The kind**, in one sentence, with the reason: "This is a mix: an agent for the review, and a workflow for the Monday pickup and email."
+2. **The whole `agent-plan.md`**, as a file to save. They keep only the newest copy.
+3. **The next skill**, with what to type to it: "Next, ask: *Plan my agent from this agent-plan.md.*"
+4. **The new-chat rule**, every time:
+
+> If the next skill isn't installed yet, upload it now: **Build** tab > **Skills** > **Add skill** > **Upload a skill**. Then **start a new chat**: a skill uploaded into a running chat doesn't reach it, and looks exactly like one that failed. Do the same after any upload. In the new chat, attach `agent-plan.md` first and type the request above.
+
+Done when the maker has the file, the next skill's name and request, and the new-chat rule.
