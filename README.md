@@ -112,9 +112,10 @@ skills/       one folder per skill; SKILL.md plus any references
 diagnostics/  throwaway probes for checking tenant behaviour
 docs/         research notes behind the design decisions
 scripts/      builds the release assets from source
+tests/        synthetic material for the end-to-end examples, with answer keys
 ```
 
-Releases carry the uploadable assets, built by `scripts/build-release.ps1`: a bare `.md` for a skill that is a single `SKILL.md`, a `.zip` for one that bundles anything. The repository itself stays source-only.
+Releases carry the uploadable assets, built by `scripts/build-release.ps1`: a bare `.md` for a skill that is a single `SKILL.md`, a `.zip` for one that bundles anything. The repository itself stays source-only, except for the synthetic test files in `tests/examples/`: they are checked in next to the scripts that make them, so a tenant test can upload them without running anything.
 
 The script is where the packaging traps live. It refuses a skill whose frontmatter `name` does not match its folder, writes zip entries with forward slashes — `Compress-Archive` writes backslashes, which the format forbids and Copilot Studio can reject with no useful error — and `-Verify` checks every archive has `SKILL.md` at its root and no file carries a UTF-8 BOM.
 
