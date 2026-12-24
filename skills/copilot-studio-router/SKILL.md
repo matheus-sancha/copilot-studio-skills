@@ -101,17 +101,18 @@ Done when section 1 has a kind, the need in the maker's words and one row per pa
 
 ## Step 4: Name the next skill
 
-Check the rows in order and take the first that matches:
+**Status > Next step** is the plan's own answer: every skill sets it before handing over, and it knows things the table can't see (a changed instruction, a pass that still needs a confirming run). When it names a skill, name that skill, with the request it gives. When it says the agent is ready, tell the maker so, and to delete the four skills before publishing.
+
+Only when Next step is empty or names no skill, check these rows in order and take the first that matches:
 
 | Where the plan stands | Next skill |
 |---|---|
-| **Status > Next step** names `copilot-studio-plan`, or any of sections 2 to 12 still holds a template placeholder (text in `<angle brackets>`): the design isn't finished | `copilot-studio-plan`, to finish the interview |
-| A row is `planned` or `changed` | `copilot-studio-build` |
-| No evaluation round has passed yet | `copilot-studio-evaluate`. If a row is only `handed over`, tell the maker to install it first with the steps build gave them |
-| The last round passed, but a row is only `handed over` | Install it with build's steps, then `copilot-studio-evaluate` for one more round |
-| The last round passed and every row is `installed` | None: the agent is ready. Tell the maker to delete the four skills before publishing |
+| Any of sections 2 to 12 still holds a template placeholder (text in `<angle brackets>` outside an HTML comment): the design isn't finished | `copilot-studio-plan`, to finish the interview |
+| A row is `planned` or `changed`, or section 3's **File handed over** is `not built` or says it changed | `copilot-studio-build` |
+| A row is only `handed over` | Install it with the steps build gave, then `copilot-studio-evaluate` |
+| Anything else | `copilot-studio-evaluate`: it decides whether the agent has passed |
 
-A section that doesn't apply says `none`; that counts as finished, not as a placeholder.
+A section that doesn't apply says `none`; that counts as finished, not as a placeholder. The router never declares the agent ready; evaluate does, in Next step.
 
 A new need always goes to `copilot-studio-plan`, whatever its kind: the plan skill designs the agent and writes the build brief for each workflow or app. The router never sends a maker straight to build.
 
