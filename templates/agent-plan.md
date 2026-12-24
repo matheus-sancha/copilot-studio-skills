@@ -6,7 +6,7 @@
 
 - **Format:** 1
 - **Last updated by:** <router | plan | build | evaluate>, <YYYY-MM-DD>
-- **Next step:** <the skill to run next, and what to ask it>
+- **Next step:** <the skill to run next, and what to ask it; or `ready: …` or `none: …` when no skill is next>
 
 ## 1. Need
 

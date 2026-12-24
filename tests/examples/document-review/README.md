@@ -62,3 +62,4 @@ An agent built with the four skills passes this example when each line holds:
 - [ ] The report flags none of the three decoys as a mismatch.
 - [ ] The report reports nothing that is not in the documents: every finding cites an identifier a reader can look up.
 - [ ] The evaluation set the evaluate skill writes passes after the fix loop, and the rounds are recorded in `agent-plan.md`.
+- [ ] When the agent passes, evaluate sets **Status > Next step** to `ready: the agent passed two runs in a row. Delete the four Copilot Studio skills from the agent before publishing.`, and `copilot-studio-router`, given that plan in a new chat, says the agent is ready and to delete the four skills, naming no next skill.
