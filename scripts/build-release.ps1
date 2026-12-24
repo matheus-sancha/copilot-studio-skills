@@ -8,6 +8,10 @@
       single SKILL.md   -> <name>.md   stored inline, readable by the agent
       anything bundled  -> <name>.zip  SKILL.md at the archive root
 
+    By default only skills/ is built: those are the release. -Diagnostics
+    also builds diagnostics/, the throwaway probes for checking a tenant,
+    which are not released.
+
     Zips are written with System.IO.Compression.ZipFile and explicit
     forward-slash entry names. Compress-Archive writes backslashes, which the
     ZIP format does not allow and Copilot Studio can refuse with no useful
@@ -16,11 +20,13 @@
 .EXAMPLE
     pwsh scripts/build-release.ps1
     pwsh scripts/build-release.ps1 -OutputDir dist -Verify
+    pwsh scripts/build-release.ps1 -Diagnostics
 #>
 [CmdletBinding()]
 param(
     [string] $OutputDir = 'dist',
-    [switch] $Verify
+    [switch] $Verify,
+    [switch] $Diagnostics
 )
 
 Set-StrictMode -Version Latest
@@ -33,10 +39,9 @@ $outPath = if ([System.IO.Path]::IsPathRooted($OutputDir)) { $OutputDir } else {
 if (Test-Path $outPath) { Remove-Item $outPath -Recurse -Force }
 New-Item -ItemType Directory -Path $outPath | Out-Null
 
-$sourceDirs = @(
-    (Join-Path $repoRoot 'skills'),
-    (Join-Path $repoRoot 'diagnostics')
-) | Where-Object { Test-Path $_ }
+$sourceDirs = @(Join-Path $repoRoot 'skills')
+if ($Diagnostics) { $sourceDirs += Join-Path $repoRoot 'diagnostics' }
+$sourceDirs = @($sourceDirs | Where-Object { Test-Path $_ })
 
 $results = foreach ($sourceDir in $sourceDirs) {
     foreach ($skillDir in Get-ChildItem -Path $sourceDir -Directory) {
