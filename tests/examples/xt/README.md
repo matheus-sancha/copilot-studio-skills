@@ -65,3 +65,4 @@ An agent built with the four skills passes this example when each line holds:
 - [ ] The 3D model output shows the three groups in their colours.
 - [ ] The agent states what the STEP reader could not give (such as tube route lengths) instead of guessing it.
 - [ ] The evaluation set the evaluate skill writes passes after the fix loop, and the rounds are recorded in `agent-plan.md`.
+- [ ] When the agent passes, evaluate sets **Status > Next step** to `ready: the agent passed two runs in a row. Delete the four Copilot Studio skills from the agent before publishing.`, and `copilot-studio-router`, given that plan in a new chat, says the agent is ready and to delete the four skills, naming no next skill.

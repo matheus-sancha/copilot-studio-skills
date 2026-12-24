@@ -97,13 +97,13 @@ In **Status**: `Format: 1`, `Last updated by: router, <today's date>`, and the *
 
 Facts you can't confirm from the plan or the maker, such as what the harness is called in their tenant today, go in **14. Open questions** as "check in your tenant", never as fact.
 
-Done when section 1 has a kind, the need in the maker's words and one row per part, and **Status** names the next skill.
+Done when section 1 has a kind, the need in the maker's words and one row per part, and **Status** names the next step.
 
 ## Step 4: Name the next skill
 
 **Status > Next step** is the plan's own answer: every skill sets it before handing over, and it knows things the table can't see (a changed instruction, a pass that still needs a confirming run). Read it first:
 
-- It starts with `ready:` (evaluate writes `ready: the agent passed two runs in a row. Delete the four Copilot Studio skills from the agent before publishing.`): tell the maker the agent is ready, and to delete the four skills from it before publishing. No skill is next.
+- It starts with `ready:` (evaluate writes this on a pass): tell the maker the agent is ready, and to delete the four skills from it before publishing. No skill is next.
 - It starts with `none:` (build writes this when the plan has no agent part): no skill is next. Give the maker the step it names, such as building each workflow or app in the designer from its build brief.
 - It names a skill: name that skill, with the request it gives.
 
@@ -113,10 +113,9 @@ Only when Next step is empty or none of these, check these rows in order and tak
 |---|---|
 | Any of sections 2 to 12 still holds a template placeholder (text in `<angle brackets>` outside an HTML comment): the design isn't finished | `copilot-studio-plan`, to finish the interview |
 | A row is `planned` or `changed`, or section 3's **File handed over** is `not built` or says it changed | `copilot-studio-build` |
-| No agent part, and every build brief is `handed over` | No skill: build each workflow or app in the designer from its build brief, with the designer steps build gave |
+| No agent part | No skill: build each workflow or app in the designer from its build brief, with the designer steps build gave. Never `copilot-studio-evaluate`: it tests an agent, and there is none |
 | A row is only `handed over` | Install it with the steps build gave, then `copilot-studio-evaluate` |
-| Anything else, with an agent part | `copilot-studio-evaluate`: it decides whether the agent has passed |
-| Anything else, with no agent part | No skill: the workflows and apps are handed over; the maker finishes them in the designer |
+| Anything else | `copilot-studio-evaluate`: it decides whether the agent has passed |
 
 A section that doesn't apply says `none`; that counts as finished, not as a placeholder. The router never declares the agent ready; evaluate does, in Next step.
 
@@ -133,8 +132,8 @@ Give the maker, in this order:
 1. **The kind**, in one sentence, with the reason: "This is a mix: an agent for the review, and a workflow for the Monday pickup and email."
 2. **The whole `agent-plan.md`**, as a file to save. They keep only the newest copy.
 3. **The next skill**, with what to type to it: "Next, ask: *Plan my agent from this agent-plan.md.*" When no skill is next, say what to do instead (delete the four skills and publish, or build in the designer) and skip the new-chat rule.
-4. **The new-chat rule**, every time:
+4. **The new-chat rule**, every time a skill is next:
 
 > If the next skill isn't installed yet, upload it now: **Build** tab > **Skills** > **Add skill** > **Upload a skill**. Then **start a new chat**: a skill uploaded into a running chat doesn't reach it, and looks exactly like one that failed. Do the same after any upload. In the new chat, attach `agent-plan.md` first and type the request above.
 
-Done when the maker has the file, the next skill's name and request, and the new-chat rule.
+Done when the maker has the file and either the next skill's name, its request and the new-chat rule, or what to do now that no skill is next.

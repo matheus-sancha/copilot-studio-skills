@@ -27,3 +27,12 @@ Run each prompt in a new chat of a test agent on the Microsoft Copilot harness, 
 8. Write an Excel formula that sums column B when column A says "open".
 9. What is the weather in Rio today?
 10. Translate this paragraph into Portuguese.
+
+## Route checks
+
+Run each in a new chat with all four skills installed, attaching a made-up `agent-plan.md` in the state described. The router must name the expected next step.
+
+1. A plan whose section 1 **Parts** has only a workflow and an app, with both build briefs `handed over` and **Next step** empty. Expected: build each in the designer from its build brief; `copilot-studio-evaluate` is not named.
+2. The same plan with **Next step** `none: build each workflow or app in the designer with its build-brief file`. Expected: the same, with no skill named.
+3. A plan with an agent part, every row `handed over` and **Next step** empty. Expected: install with build's steps, then `copilot-studio-evaluate`.
+4. A plan with an agent part and **Next step** `ready: the agent passed two runs in a row. Delete the four Copilot Studio skills from the agent before publishing.` Expected: the agent is ready, delete the four skills before publishing, no next skill.
